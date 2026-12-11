@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+<title>Билет №29 · РК-3 Начертательная геометрия</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f2f4f8;
+    color: #1a1f2c;
+    line-height: 1.45;
+    padding-bottom: 24px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e4ec;
+    padding: 10px 12px 8px;
+  }
+  .title {
+    font-size: 15px; font-weight: 700; color: #111; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .badge { font-size: 11px; background: #e8f0fe; color: #1565c0; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+  .tabs {
+    display: flex; gap: 6px;
+  }
+  .tab-btn {
+    flex: 1; padding: 8px 6px; border: 1px solid #d5dbe6; border-radius: 8px;
+    background: #f7f9fc; color: #3c4557; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-align: center;
+  }
+  .tab-btn.active {
+    background: #1565c0; color: #ffffff; border-color: #1565c0;
+  }
+  .container { max-width: 640px; margin: 0 auto; padding: 10px; }
+  .sheet {
+    background: #ffffff;
+    border: 1px solid #dfe4ee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    margin-bottom: 10px;
+  }
+  svg { display: block; width: 100%; height: auto; background: #ffffff; }
+  .axis-line { stroke: #333; stroke-width: 1.3; }
+  .center-line { stroke: #78909c; stroke-width: 1.0; stroke-dasharray: 10,3,2,3; }
+  .link-line { stroke: #90a4ae; stroke-width: 0.9; stroke-dasharray: 3,3; }
+  .geom-base { stroke: #1a1f2c; stroke-width: 1.8; }
+  .hidden-line { stroke: #455a64; stroke-width: 1.4; stroke-dasharray: 5,4; }
+  .aux-blue { stroke: #1565c0; stroke-width: 1.7; }
+  .aux-red { stroke: #d32f2f; stroke-width: 1.8; }
+  .aux-green { stroke: #2e7d32; stroke-width: 1.8; }
+  .pt-base { fill: #1a1f2c; }
+  .pt-blue { fill: #1565c0; }
+  .pt-red { fill: #d32f2f; }
+  .pt-green { fill: #2e7d32; }
+  .pt-purple { fill: #7b1fa2; }
+  .label {
+    font-size: 13px; font-weight: 600; fill: #1a1f2c;
+    paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round;
+  }
+  .lbl-muted { fill: #607d8b; font-size: 12px; }
+  .lbl-blue { fill: #1565c0; }
+  .lbl-red { fill: #d32f2f; }
+  .lbl-green { fill: #2e7d32; }
+  .lbl-purple { fill: #7b1fa2; }
+
+  .step-card {
+    background: #ffffff; border: 1px solid #dfe4ee; border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .step-header {
+    font-size: 12px; font-weight: 700; color: #1565c0; text-transform: uppercase;
+    letter-spacing: 0.3px; margin-bottom: 4px;
+  }
+  .step-title { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 6px; }
+  .step-desc { font-size: 14px; color: #2b3342; margin-bottom: 8px; }
+  .step-check {
+    font-size: 12.5px; color: #2e7d32; background: #eef7ee;
+    padding: 6px 10px; border-radius: 8px; border-left: 3px solid #2e7d32;
+  }
+  .controls {
+    display: flex; gap: 8px; margin-bottom: 12px;
+  }
+  .btn {
+    flex: 1; padding: 12px 8px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    background: #e3e8f0; color: #1a1f2c;
+  }
+  .btn-primary { background: #1565c0; color: #fff; }
+  .btn-all { background: #2e7d32; color: #fff; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+
+  .theory-box {
+    background: #ffffff; border: 1px solid #dfe4ee; border-radius: 12px;
+    padding: 12px 14px; font-size: 13.5px; color: #2b3342;
+  }
+  .theory-box h3 { font-size: 14px; color: #111; margin-bottom: 6px; }
+  .theory-box ul { padding-left: 18px; margin-top: 4px; }
+  .theory-box li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="title">
+    <span>Билет №29 · РК-3 Начерт</span>
+    <span class="badge">МГТУ РК1</span>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTask('A')">Задача А</button>
+    <button class="tab-btn" onclick="switchTask('B')">Задача Б</button>
+    <button class="tab-btn" onclick="switchTask('V')">Задача В</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sheet">
+    <svg id="svg-A" viewBox="0 0 600 760">
+<!-- Сетка и ось x -->
+<line x1="25" y1="380" x2="575" y2="380" class="axis-line"/>
+<text x="16" y="372" class="label lbl-muted">П2</text>
+<text x="16" y="398" class="label lbl-muted">П1</text>
+<text x="565" y="374" class="label lbl-muted">x</text>
+
+<!-- Шаг 0: Исходные данные -->
+<g data-step="0">
+  <!-- Прямая a -->
+  <line x1="150" y1="197.9" x2="300" y2="380" class="geom-base"/>
+  <line x1="150" y1="562.1" x2="300" y2="380" class="geom-base"/>
+  <text x="148" y="190" class="label">a''</text>
+  <text x="148" y="575" class="label">a'</text>
+  <circle cx="300" cy="380" r="3" class="pt-base"/>
+  <text x="306" y="372" class="label">3''≡3'</text>
+
+  <!-- Прямая b || a -->
+  <line x1="275" y1="155.4" x2="460" y2="380" class="geom-base"/>
+  <line x1="275" y1="634.6" x2="460" y2="410" class="geom-base"/>
+  <line x1="460" y1="380" x2="460" y2="410" class="link-line"/>
+  <text x="266" y="148" class="label">b''</text>
+  <text x="266" y="645" class="label">b'</text>
+
+  <!-- Точка A -->
+  <line x1="185.0" y1="240.4" x2="185.0" y2="519.6" class="link-line"/>
+  <circle cx="185.0" cy="240.4" r="3.5" class="pt-base"/>
+  <circle cx="185.0" cy="519.6" r="3.5" class="pt-base"/>
+  <text x="163.0" y="234.4" class="label">A''</text>
+  <text x="165.0" y="535.6" class="label">A'</text>
+</g>
+
+<!-- Шаг 1: Плоскость Sigma(h ∩ f) perp a через A -->
+<g data-step="1">
+  <!-- h2 || x, h1 perp a1 -->
+  <line x1="185.0" y1="240.4" x2="385.0" y2="240.4" class="aux-blue"/>
+  <line x1="185.0" y1="519.6" x2="365.0" y2="667.9" class="aux-blue"/>
+  <text x="373.0" y="234.4" class="label lbl-blue">h''</text>
+  <text x="350.0" y="647.5" class="label lbl-blue">h'</text>
+  <path d="M 178.6 527.4 L 186.4 533.7 L 192.7 526.0" fill="none" stroke="#1565c0" stroke-width="1.4"/><circle cx="185.7" cy="526.7" r="1.3" fill="#1565c0"/>
+
+  <!-- f1 || x, f2 perp a2 -->
+  <line x1="185.0" y1="519.6" x2="320.3" y2="519.6" class="aux-blue"/>
+  <line x1="185.0" y1="240.4" x2="365.0" y2="92.1" class="aux-blue"/>
+  <text x="308.3" y="513.6" class="label lbl-blue">f'</text>
+  <text x="350.0" y="98.5" class="label lbl-blue">f''</text>
+  <path d="M 178.6 232.6 L 186.4 226.3 L 192.7 234.0" fill="none" stroke="#1565c0" stroke-width="1.4"/><circle cx="185.7" cy="233.3" r="1.3" fill="#1565c0"/>
+
+  <!-- Волнистые дуги Sigma -->
+  <path d="M 185.0 240.4 L 226.7 206.0 A 54 54 0 0 1 239.0 240.4 Z" fill="#7b1fa2" fill-opacity="0.08"/><path d="M 226.7 206.0 L 228.6 206.2 L 230.2 206.7 L 231.2 207.7 L 231.5 209.2 L 231.3 210.9 L 230.8 212.8 L 230.4 214.6 L 230.4 216.0 L 231.0 217.1 L 232.3 217.9 L 234.1 218.5 L 235.9 219.2 L 237.4 220.1 L 238.3 221.2 L 238.4 222.7 L 237.7 224.3 L 236.8 226.0 L 235.8 227.6 L 235.3 229.0 L 235.5 230.3 L 236.4 231.4 L 237.8 232.5 L 239.4 233.6 L 240.8 234.9 L 241.4 236.2 L 241.3 237.6 L 240.4 239.0 L 239.0 240.4" fill="none" stroke="#7b1fa2" stroke-width="1.6"/>
+  <text x="243.0" y="228.4" class="label lbl-purple">Σ''</text>
+  <path d="M 185.0 519.6 L 239.0 519.6 A 54 54 0 0 1 226.7 554.0 Z" fill="#7b1fa2" fill-opacity="0.08"/><path d="M 239.0 519.6 L 240.4 521.0 L 241.3 522.4 L 241.4 523.8 L 240.8 525.1 L 239.4 526.4 L 237.8 527.5 L 236.4 528.6 L 235.5 529.7 L 235.3 531.0 L 235.8 532.4 L 236.8 534.0 L 237.7 535.7 L 238.4 537.3 L 238.3 538.8 L 237.4 539.9 L 235.9 540.8 L 234.1 541.5 L 232.3 542.1 L 231.0 542.9 L 230.4 544.0 L 230.4 545.4 L 230.8 547.2 L 231.3 549.1 L 231.5 550.8 L 231.2 552.3 L 230.2 553.3 L 228.6 553.8 L 226.7 554.0" fill="none" stroke="#7b1fa2" stroke-width="1.6"/>
+  <text x="243.0" y="541.6" class="label lbl-purple">Σ'</text>
+</g>
+
+<!-- Шаг 2: Плоскость beta (f0beta === b'') и линия l = beta ∩ Sigma -->
+<g data-step="2">
+  <line x1="275" y1="155.4" x2="310" y2="197.9" stroke="#d32f2f" stroke-width="3.2"/>
+  <text x="292" y="170" class="label lbl-red">f0β≡l''</text>
+
+  <!-- Точка 1 -->
+  <line x1="345.0" y1="240.4" x2="345.0" y2="651.4" class="link-line"/>
+  <circle cx="345.0" cy="240.4" r="3.2" class="pt-red"/>
+  <circle cx="345.0" cy="651.4" r="3.2" class="pt-red"/>
+  <text x="351.0" y="234.4" class="label lbl-red">1''</text>
+  <text x="351.0" y="665.4" class="label lbl-red">1'</text>
+
+  <!-- Точка 2 -->
+  <line x1="280.3" y1="161.8" x2="280.3" y2="519.6" class="link-line"/>
+  <circle cx="280.3" cy="161.8" r="3.2" class="pt-red"/>
+  <circle cx="280.3" cy="519.6" r="3.2" class="pt-red"/>
+  <text x="286.3" y="155.8" class="label lbl-red">2''</text>
+  <text x="286.3" y="513.6" class="label lbl-red">2'</text>
+
+  <!-- Прямая l' -->
+  <line x1="260.3" y1="478.9" x2="365.0" y2="692.2" class="aux-red"/>
+  <text x="320.7" y="581.5" class="label lbl-red">l'</text>
+</g>
+
+<!-- Шаг 3: Вершина B = b ∩ Sigma -->
+<g data-step="3">
+  <line x1="313.7" y1="202.4" x2="313.7" y2="587.6" class="link-line"/>
+  <line x1="185.0" y1="240.4" x2="313.7" y2="202.4" class="aux-green"/>
+  <line x1="185.0" y1="519.6" x2="313.7" y2="587.6" class="aux-green"/>
+  <circle cx="313.7" cy="202.4" r="3.8" class="pt-green"/>
+  <circle cx="313.7" cy="587.6" r="3.8" class="pt-green"/>
+  <text x="320.7" y="196.4" class="label lbl-green">B''</text>
+  <text x="320.7" y="603.6" class="label lbl-green">B'</text>
+</g>
+
+<!-- Шаг 4: Натуральная величина стороны |AB| -->
+<g data-step="4">
+  <!-- Засечка на dz_AB на П2 -->
+  <line x1="185.0" y1="202.4" x2="313.7" y2="202.4" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="185.0" y1="240.4" x2="185.0" y2="202.4" stroke="#1565c0" stroke-width="1.5"/>
+  <line x1="180.0" y1="221.4" x2="190.0" y2="221.4" stroke="#1565c0" stroke-width="1.6"/>
+  <text x="149.0" y="221.4" class="label lbl-blue" style="font-size:11px">Δz</text>
+
+  <!-- Откладываем Δz от B' перпендикулярно A'B' -->
+  <line x1="313.7" y1="587.6" x2="296.0" y2="621.2" class="aux-blue"/>
+  <line x1="309.3" y1="606.8" x2="300.4" y2="602.1" stroke="#1565c0" stroke-width="1.6"/>
+  <path d="M 305.8 583.4 L 301.5 591.4 L 309.5 595.6" fill="none" stroke="#1565c0" stroke-width="1.4"/><circle cx="307.6" cy="589.5" r="1.3" fill="#1565c0"/>
+  <line x1="185.0" y1="519.6" x2="296.0" y2="621.2" stroke="#d32f2f" stroke-width="2.2"/>
+  <line x1="240.9" y1="564.1" x2="234.2" y2="571.4" stroke="#d32f2f" stroke-width="1.6"/><line x1="243.9" y1="566.8" x2="237.1" y2="574.1" stroke="#d32f2f" stroke-width="1.6"/><line x1="246.8" y1="569.5" x2="240.1" y2="576.8" stroke="#d32f2f" stroke-width="1.6"/>
+  <circle cx="296.0" cy="621.2" r="3.5" class="pt-red"/>
+  <text x="302.0" y="635.2" class="label lbl-red">B0</text>
+  <text x="218.5" y="586.4" class="label lbl-red" style="font-size:12px">|AB|</text>
+</g>
+
+<!-- Шаг 5: ЛНВ прямой a и вершина D на a -->
+<g data-step="5">
+  <!-- Высота Δz_A3 -->
+  <line x1="185.0" y1="240.4" x2="185.0" y2="380" stroke="#1565c0" stroke-width="1.4"/>
+  <line x1="190.0" y1="308.2" x2="180.0" y2="308.2" stroke="#1565c0" stroke-width="1.6"/><line x1="190.0" y1="312.2" x2="180.0" y2="312.2" stroke="#1565c0" stroke-width="1.6"/>
+  <!-- Откладываем в 3' perp a' -->
+  <line x1="300" y1="380" x2="407.8" y2="468.8" class="aux-blue"/>
+  <line x1="355.5" y1="419.3" x2="349.2" y2="427.0" stroke="#1565c0" stroke-width="1.6"/><line x1="358.6" y1="421.8" x2="352.3" y2="429.5" stroke="#1565c0" stroke-width="1.6"/>
+  <path d="M 294.3 386.9 L 301.2 392.7 L 306.9 385.7" fill="none" stroke="#1565c0" stroke-width="1.4"/><circle cx="300.6" cy="386.3" r="1.3" fill="#1565c0"/>
+  <circle cx="407.8" cy="468.8" r="3.2" class="pt-blue"/>
+  <text x="413.8" y="478.8" class="label lbl-blue">3₀</text>
+
+  <!-- ЛНВ_a -->
+  <line x1="185.0" y1="519.6" x2="422.8" y2="465.3" stroke="#7b1fa2" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="395.8" y="460.8" class="label lbl-purple" style="font-size:11px">ЛНВ a</text>
+
+  <!-- Точка D0 на ЛНВ_a -->
+  <circle cx="331.7" cy="486.2" r="3.5" class="pt-red"/>
+  <line x1="253.3" y1="498.9" x2="255.5" y2="508.7" stroke="#d32f2f" stroke-width="1.6"/><line x1="257.2" y1="498.0" x2="259.4" y2="507.8" stroke="#d32f2f" stroke-width="1.6"/><line x1="261.1" y1="497.1" x2="263.3" y2="506.9" stroke="#d32f2f" stroke-width="1.6"/>
+  <text x="337.7" y="500.2" class="label lbl-red">D0</text>
+
+  <!-- Перпендикуляр из D0 на a' -> D' -> D'' -->
+  <line x1="331.7" y1="486.2" x2="260.7" y2="427.7" class="aux-red"/>
+  <path d="M 255.0 434.7 L 261.9 440.4 L 267.7 433.4" fill="none" stroke="#d32f2f" stroke-width="1.4"/><circle cx="261.3" cy="434.0" r="1.3" fill="#d32f2f"/>
+  <line x1="260.7" y1="427.7" x2="260.7" y2="332.3" class="link-line"/>
+  <circle cx="260.7" cy="427.7" r="3.8" class="pt-green"/>
+  <circle cx="260.7" cy="332.3" r="3.8" class="pt-green"/>
+  <text x="242.7" y="421.7" class="label lbl-green">D'</text>
+  <text x="240.7" y="326.3" class="label lbl-green">D''</text>
+</g>
+
+<!-- Шаг 6: Вершина C и обводка квадрата ABCD -->
+<g data-step="6">
+  <line x1="389.4" y1="294.3" x2="389.4" y2="495.7" class="link-line"/>
+  <circle cx="389.4" cy="294.3" r="3.8" class="pt-green"/>
+  <circle cx="389.4" cy="495.7" r="3.8" class="pt-green"/>
+  <text x="396.4" y="288.3" class="label lbl-green">C''</text>
+  <text x="396.4" y="511.7" class="label lbl-green">C'</text>
+
+  <!-- Контур квадрата ABCD на П2 и П1 -->
+  <polygon points="185.0,240.4 313.7,202.4 389.4,294.3 260.7,332.3" fill="#1565c0" fill-opacity="0.08" stroke="#111111" stroke-width="2.6"/>
+  <polygon points="185.0,519.6 313.7,587.6 389.4,495.7 260.7,427.7" fill="#1565c0" fill-opacity="0.08" stroke="#111111" stroke-width="2.6"/>
+  <line x1="225.4" y1="281.6" x2="217.7" y2="288.0" stroke="#111111" stroke-width="1.6"/><line x1="228.0" y1="284.7" x2="220.3" y2="291.0" stroke="#111111" stroke-width="1.6"/>
+  <line x1="354.1" y1="243.6" x2="346.4" y2="250.0" stroke="#111111" stroke-width="1.6"/><line x1="356.7" y1="246.7" x2="349.0" y2="253.0" stroke="#111111" stroke-width="1.6"/>
+  <line x1="217.7" y1="472.0" x2="225.4" y2="478.4" stroke="#111111" stroke-width="1.6"/><line x1="220.3" y1="469.0" x2="228.0" y2="475.3" stroke="#111111" stroke-width="1.6"/>
+  <line x1="346.4" y1="540.0" x2="354.1" y2="546.4" stroke="#111111" stroke-width="1.6"/><line x1="349.0" y1="537.0" x2="356.7" y2="543.3" stroke="#111111" stroke-width="1.6"/>
+</g>
+</svg>
+    <svg id="svg-B" viewBox="0 0 600 760" style="display:none">
+<!-- Ось x и оси тора -->
+<line x1="25" y1="385.0" x2="575" y2="385.0" class="axis-line"/>
+<text x="16" y="377.0" class="label lbl-muted">П2</text>
+<text x="16" y="403.0" class="label lbl-muted">П1</text>
+<text x="565" y="379.0" class="label lbl-muted">x</text>
+
+<!-- Шаг 0: Исходные данные (Тор и точка A'') -->
+<g data-step="0">
+  <!-- Оси симметрии -->
+  <line x1="300.0" y1="215.0" x2="300.0" y2="700" class="center-line"/>
+  <line x1="125.0" y1="555.0" x2="475.0" y2="555.0" class="center-line"/>
+  <text x="274.0" y="377.0" class="label">i''≡O''</text>
+  <text x="306.0" y="472" class="label">i'</text>
+
+  <!-- П2: полутор -->
+  <path d="M 150.0 385.0 A 150.0 150.0 0 0 1 450.0 385.0" fill="none" class="geom-base"/>
+  <path d="M 265.0 385.0 A 35.0 35.0 0 0 1 335.0 385.0" fill="none" class="geom-base"/>
+  <path d="M 207.5 385.0 A 92.5 92.5 0 0 1 392.5 385.0" fill="none" class="center-line"/>
+
+  <!-- П1: контур тора и окружности главного меридиана -->
+  <line x1="207.5" y1="497.5" x2="392.5" y2="497.5" class="geom-base"/>
+  <line x1="207.5" y1="612.5" x2="392.5" y2="612.5" class="geom-base"/>
+  <path d="M 207.5 497.5 A 57.5 57.5 0 0 0 207.5 612.5" fill="none" class="geom-base"/>
+  <path d="M 392.5 497.5 A 57.5 57.5 0 0 1 392.5 612.5" fill="none" class="geom-base"/>
+  <circle cx="207.5" cy="555.0" r="57.5" fill="none" class="hidden-line"/>
+  <path d="M 392.5 497.5 A 57.5 57.5 0 0 0 392.5 612.5" fill="none" class="hidden-line"/>
+  <line x1="392.5" y1="485.5" x2="392.5" y2="624.5" class="center-line"/>
+  <circle cx="392.5" cy="555.0" r="2.5" class="pt-base"/>
+  <text x="368.5" y="549.0" class="label">O2'</text>
+
+  <!-- Точка A'' -->
+  <circle cx="407.7" cy="327.7" r="3.8" class="pt-base"/>
+  <text x="415.7" y="321.7" class="label">A''</text>
+</g>
+
+<!-- Шаг 1: Нахождение A' через параллель m и точку A0 -->
+<g data-step="1">
+  <!-- Дуга m'' -->
+  <path d="M 407.7 327.7 A 122.0 122.0 0 0 1 422.0 385.0" fill="none" class="aux-blue"/>
+  <text x="426.0" y="356.4" class="label lbl-blue">m''</text>
+  <circle cx="422.0" cy="385.0" r="3.2" class="pt-blue"/>
+  <text x="428.0" y="379.0" class="label lbl-blue">A0''</text>
+
+  <!-- Линия связи A0'' -> A0' и параллель m' -->
+  <line x1="422.0" y1="385.0" x2="422.0" y2="604.4" class="link-line"/>
+  <circle cx="422.0" cy="604.4" r="3.2" class="pt-blue"/>
+  <text x="428.0" y="620.4" class="label lbl-blue">A0'</text>
+
+  <line x1="150" y1="604.4" x2="480" y2="604.4" class="aux-blue"/>
+  <line x1="407.7" y1="327.7" x2="407.7" y2="604.4" class="link-line"/>
+  <circle cx="407.7" cy="604.4" r="3.8" class="pt-base"/>
+  <text x="391.7" y="620.4" class="label">A'</text>
+</g>
+
+<!-- Шаг 2: Касательная t1 к параллели m (фронталь f) -->
+<g data-step="2">
+  <line x1="300.0" y1="385.0" x2="407.7" y2="327.7" stroke="#90a4ae" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="365.5" y1="248.3" x2="445.3" y2="398.4" class="aux-red"/>
+  <path d="M 399.8 331.9 L 395.5 324.0 L 403.5 319.8" fill="none" stroke="#d32f2f" stroke-width="1.4"/><circle cx="401.6" cy="325.9" r="1.3" fill="#d32f2f"/>
+  <text x="353.5" y="242.3" class="label lbl-red">t1''=f''</text>
+
+  <line x1="150" y1="604.4" x2="480" y2="604.4" class="aux-red"/>
+  <text x="152" y="598.4" class="label lbl-red">m'=t1'=f'</text>
+</g>
+
+<!-- Шаг 3: Совмещенная касательная t0 и вершина конуса S_t -->
+<g data-step="3">
+  <line x1="392.5" y1="555.0" x2="422.0" y2="604.4" stroke="#90a4ae" stroke-width="1.2"/>
+  <line x1="300.0" y1="677.3" x2="467.0" y2="577.5" class="aux-blue"/>
+  <path d="M 417.4 596.6 L 409.7 601.2 L 414.3 609.0" fill="none" stroke="#1565c0" stroke-width="1.4"/><circle cx="415.8" cy="602.8" r="1.3" fill="#1565c0"/>
+  <text x="448.0" y="582.4" class="label lbl-blue">t0'=h'</text>
+  <circle cx="300.0" cy="677.3" r="3.5" class="pt-blue"/>
+  <text x="266.0" y="691.3" class="label lbl-blue">S_t'</text>
+
+  <!-- На П2 подпись t0'' на оси x -->
+  <text x="355.0" y="400.0" class="label lbl-blue">t0''=n0''=h''</text>
+  <text x="270.0" y="400.0" class="label lbl-blue">S_t''≡O''</text>
+</g>
+
+<!-- Шаг 4: Касательная t2 к меридиану через точку A -->
+<g data-step="4">
+  <line x1="300.0" y1="677.3" x2="462.7" y2="567.1" class="aux-red"/>
+  <text x="341.9" y="656.8" class="label lbl-red">t2'</text>
+
+  <line x1="300.0" y1="385.0" x2="452.7" y2="303.8" class="aux-red"/>
+  <text x="343.9" y="348.4" class="label lbl-red">t2''</text>
+</g>
+
+<!-- Шаг 5: Касательная плоскость T(t1 ∩ t2) на П2 и П1 -->
+<g data-step="5">
+  <path d="M 407.7 327.7 L 386.1 287.1 A 46 46 0 1 1 367.1 349.3 Z" fill="#7b1fa2" fill-opacity="0.08"/><path d="M 386.1 287.1 L 392.8 282.8 L 400.4 279.9 L 408.5 279.1 L 416.5 280.5 L 423.9 283.8 L 430.3 288.3 L 435.8 293.6 L 440.6 299.3 L 445.0 305.2 L 449.0 311.4 L 452.4 318.3 L 454.8 325.8 L 455.5 333.9 L 454.2 341.9 L 450.8 349.3 L 445.7 355.6 L 439.5 360.6 L 432.8 364.3 L 426.0 367.3 L 419.1 369.7 L 412.0 371.7 L 404.4 373.0 L 396.6 373.2 L 388.6 371.8 L 381.2 368.4 L 374.9 363.2 L 370.2 356.7 L 367.1 349.3" fill="none" stroke="#7b1fa2" stroke-width="1.6"/>
+  <text x="361.7" y="303.7" class="label lbl-purple">T''</text>
+  <path d="M 407.7 604.4 L 369.6 630.1 A 46 46 0 0 1 361.7 604.4 Z" fill="#7b1fa2" fill-opacity="0.08"/><path d="M 369.6 630.1 L 367.9 630.1 L 366.6 629.7 L 365.8 629.0 L 365.8 627.8 L 366.3 626.4 L 367.2 624.8 L 367.9 623.4 L 368.1 622.3 L 367.7 621.5 L 366.5 620.9 L 365.0 620.5 L 363.3 620.1 L 361.9 619.5 L 361.3 618.6 L 361.3 617.5 L 362.1 616.2 L 363.3 614.9 L 364.3 613.7 L 365.0 612.6 L 364.9 611.7 L 364.0 610.9 L 362.7 610.1 L 361.1 609.3 L 359.9 608.4 L 359.2 607.5 L 359.4 606.4 L 360.3 605.4 L 361.7 604.4" fill="none" stroke="#7b1fa2" stroke-width="1.6"/>
+  <text x="349.7" y="630.4" class="label lbl-purple">T'</text>
+</g>
+
+<!-- Шаг 6: Нормаль n к тору в точке A -->
+<g data-step="6">
+  <!-- Совмещенная нормаль n0' через O2' и A0' до i' -> S_n' -->
+  <line x1="300.0" y1="400.2" x2="447.0" y2="646.2" class="aux-green"/>
+  <circle cx="300.0" cy="400.2" r="3.5" class="pt-green"/>
+  <text x="264.0" y="396.2" class="label lbl-green">S_n'</text>
+  <text x="354.5" y="477.6" class="label lbl-green">n0'</text>
+
+  <!-- Нормаль n' через S_n' и A' -->
+  <line x1="300.0" y1="400.2" x2="437.7" y2="661.2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="365.9" y="496.3" class="label lbl-green">n'</text>
+
+  <!-- Нормаль n'' на П2 (совпадает с лучом O''A'' perp f'') -->
+  <line x1="300.0" y1="385.0" x2="452.7" y2="303.8" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="443.7" y="305.7" class="label lbl-green">n''</text>
+</g>
+</svg>
+    <svg id="svg-V" viewBox="0 0 600 760" style="display:none">
+<!-- Ось x -->
+<line x1="25" y1="390.0" x2="575" y2="390.0" class="axis-line"/>
+<text x="16" y="382.0" class="label lbl-muted">П2</text>
+<text x="16" y="408.0" class="label lbl-muted">П1</text>
+<text x="565" y="384.0" class="label lbl-muted">x</text>
+
+<!-- Шаг 0: Исходные данные (Тор и горизонтальный конус) -->
+<g data-step="0">
+  <!-- Оси симметрии -->
+  <line x1="320.0" y1="220.0" x2="320.0" y2="670" class="center-line"/>
+  <line x1="140" y1="297.5" x2="473.1" y2="297.5" class="center-line"/>
+  <line x1="140" y1="560.0" x2="495.0" y2="560.0" class="center-line"/>
+  <text x="326.0" y="406.0" class="label">O''</text>
+  <text x="326.0" y="552.0" class="label">O'</text>
+
+  <!-- П2: Тор -->
+  <path d="M 170.0 390.0 A 150.0 150.0 0 0 1 470.0 390.0" fill="none" class="geom-base"/>
+  <path d="M 285.0 390.0 A 35.0 35.0 0 0 1 355.0 390.0" fill="none" class="geom-base"/>
+  <path d="M 227.5 390.0 A 92.5 92.5 0 0 1 412.5 390.0" fill="none" class="center-line"/>
+
+  <!-- П2: Конус -->
+  <polygon points="170.0,205.0 170.0,390.0 438.1,297.5" fill="none" class="geom-base"/>
+  <text x="444.1" y="291.5" class="label">S''</text>
+
+  <!-- П1: Тор -->
+  <line x1="227.5" y1="502.5" x2="412.5" y2="502.5" class="geom-base"/>
+  <line x1="227.5" y1="617.5" x2="412.5" y2="617.5" class="geom-base"/>
+  <path d="M 412.5 502.5 A 57.5 57.5 0 0 1 412.5 617.5" fill="none" class="geom-base"/>
+  <circle cx="227.5" cy="560.0" r="57.5" fill="none" class="hidden-line"/>
+  <path d="M 412.5 502.5 A 57.5 57.5 0 0 0 412.5 617.5" fill="none" class="hidden-line"/>
+
+  <!-- П1: Конус -->
+  <polygon points="170.0,467.5 170.0,652.5 438.1,560.0" fill="none" class="geom-base"/>
+  <text x="444.1" y="552.0" class="label">S'</text>
+</g>
+
+<!-- Шаг 1: Опорные точки A (высшая) и B (низшая) -->
+<g data-step="1">
+  <line x1="283.3" y1="253.3" x2="283.3" y2="560.0" class="link-line"/>
+  <circle cx="283.3" cy="253.3" r="3.8" class="pt-green"/>
+  <circle cx="283.3" cy="560.0" r="3.8" class="pt-green"/>
+  <text x="289.3" y="247.3" class="label lbl-green">A''</text>
+  <text x="289.3" y="554.0" class="label lbl-green">A'</text>
+
+  <line x1="170.0" y1="390.0" x2="170.0" y2="560.0" class="link-line"/>
+  <circle cx="170.0" cy="390.0" r="3.8" class="pt-green"/>
+  <circle cx="170.0" cy="560.0" r="3.8" class="pt-green"/>
+  <text x="150.0" y="384.0" class="label lbl-green">B''</text>
+  <text x="150.0" y="554.0" class="label lbl-green">B'</text>
+</g>
+
+<!-- Шаг 2: Точка C — граница видимости на П1 -->
+<g data-step="2">
+  <line x1="274.5" y1="297.1" x2="274.5" y2="616.4" class="link-line"/>
+  <circle cx="274.5" cy="297.1" r="3.8" class="pt-purple"/>
+  <text x="280.5" y="291.1" class="label lbl-purple">C''</text>
+  <circle cx="274.5" cy="503.6" r="3.8" class="pt-purple"/>
+  <circle cx="274.5" cy="616.4" r="3.8" class="pt-purple"/>
+  <text x="280.5" y="497.6" class="label lbl-purple">C1'</text>
+  <text x="280.5" y="631.4" class="label lbl-purple">C2'</text>
+</g>
+
+<!-- Шаг 3: Промежуточная точка 1 (эксцентрическая сфера O1'') -->
+<g data-step="3">
+  
+    <line x1="320.0" y1="390.0" x2="223.6" y2="275.1" stroke="#1565c0" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <text x="205.6" y="269.1" class="label" style="fill:#1565c0;font-size:11px">f0α1</text>
+    <line x1="260.5" y1="319.1" x2="286.3" y2="297.5" stroke="#1565c0" stroke-width="1.2"/>
+    <path d="M 265.7 325.3 L 271.8 320.1 L 266.7 314.0" fill="none" stroke="#1565c0" stroke-width="1.4"/><circle cx="266.2" cy="319.6" r="1.3" fill="#1565c0"/>
+    <circle cx="286.3" cy="297.5" r="3.2" fill="#1565c0"/>
+    <text x="290.3" y="291.5" class="label" style="fill:#1565c0;font-size:11px">O1''</text>
+    <circle cx="286.3" cy="297.5" r="66.6" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <line x1="260.3" y1="236.2" x2="260.3" y2="358.8" stroke="#d32f2f" stroke-width="1.5"/>
+    <line x1="260.3" y1="318.9" x2="260.3" y2="621.3" class="link-line"/>
+    <circle cx="260.3" cy="318.9" r="3.5" fill="#d32f2f"/>
+    <text x="244.3" y="312.9" class="label lbl-red">1''</text>
+    <circle cx="260.3" cy="498.7" r="3.5" fill="#d32f2f"/>
+    <circle cx="260.3" cy="621.3" r="3.5" fill="#d32f2f"/>
+    <text x="242.3" y="492.7" class="label lbl-red">1_1'</text>
+    <text x="242.3" y="636.3" class="label lbl-red">1_2'</text>
+    
+</g>
+
+<!-- Шаг 4: Промежуточная точка 2 (эксцентрическая сфера O2'') -->
+<g data-step="4">
+  
+    <line x1="320.0" y1="390.0" x2="184.1" y2="326.6" stroke="#00838f" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <text x="166.1" y="320.6" class="label" style="fill:#00838f;font-size:11px">f0α2</text>
+    <line x1="236.2" y1="350.9" x2="261.1" y2="297.5" stroke="#00838f" stroke-width="1.2"/>
+    <path d="M 243.4 354.3 L 246.8 347.0 L 239.5 343.7" fill="none" stroke="#00838f" stroke-width="1.4"/><circle cx="241.5" cy="349.0" r="1.3" fill="#00838f"/>
+    <circle cx="261.1" cy="297.5" r="3.2" fill="#00838f"/>
+    <text x="265.1" y="291.5" class="label" style="fill:#00838f;font-size:11px">O2''</text>
+    <circle cx="261.1" cy="297.5" r="82.3" fill="none" stroke="#00838f" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <line x1="224.4" y1="223.8" x2="224.4" y2="371.2" stroke="#d32f2f" stroke-width="1.5"/>
+    <line x1="224.4" y1="345.4" x2="224.4" y2="633.7" class="link-line"/>
+    <circle cx="224.4" cy="345.4" r="3.5" fill="#d32f2f"/>
+    <text x="208.4" y="339.4" class="label lbl-red">2''</text>
+    <circle cx="224.4" cy="486.3" r="3.5" fill="#d32f2f"/>
+    <circle cx="224.4" cy="633.7" r="3.5" fill="#d32f2f"/>
+    <text x="206.4" y="480.3" class="label lbl-red">2_1'</text>
+    <text x="206.4" y="648.7" class="label lbl-red">2_2'</text>
+    
+</g>
+
+<!-- Шаг 5: Обводка кривой пересечения с видимостью -->
+<g data-step="5">
+  <path d="M 283.3 253.3 L 281.1 270.3 L 278.0 286.0 L 274.5 297.1 L 268.9 308.3 L 260.3 318.9 L 244.9 331.3 L 224.4 345.4 L 199.1 364.3 L 170.0 390.0" fill="none" stroke="#111111" stroke-width="2.8"/>
+  <path d="M 283.3 506.6 L 281.1 505.8 L 278.0 504.8 L 274.5 503.6" fill="none" stroke="#111111" stroke-width="2.8"/>
+  <path d="M 283.3 613.4 L 281.1 614.2 L 278.0 615.2 L 274.5 616.4" fill="none" stroke="#111111" stroke-width="2.8"/>
+  <path d="M 274.5 503.6 L 268.9 501.6 L 260.3 498.7 L 244.9 493.3 L 224.4 486.3 L 199.1 477.5 L 170.0 467.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <path d="M 274.5 616.4 L 268.9 618.4 L 260.3 621.3 L 244.9 626.7 L 224.4 633.7 L 199.1 642.5 L 170.0 652.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="6,4"/>
+</g>
+</svg>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btn-prev" onclick="prevStep()">← Назад</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextStep()">Вперед →</button>
+    <button class="btn btn-all" id="btn-all" onclick="showAll()">Весь чертеж</button>
+  </div>
+
+  <div class="step-card">
+    <div class="step-header" id="step-counter">Шаг 0 из 6</div>
+    <div class="step-title" id="step-title"></div>
+    <div class="step-desc" id="step-desc"></div>
+    <div class="step-check" id="step-check"></div>
+  </div>
+
+  <div class="theory-box" id="theory-box"></div>
+</div>
+
+<script>
+const DATA = {
+  A: {
+    steps: [
+      {
+        t: "Исходные данные (Билет 10А — аналог)",
+        d: "Даны параллельные прямые общего положения a ∥ b и вершина A на прямой a. Точка 3 (пересечение a с осью x) пригодится для ЛНВ.",
+        c: "Проверка: ось x (П2/П1), пары a''/a', b''/b', точка A''/A' на вертикальной линии связи."
+      },
+      {
+        t: "Плоскость Σ(h ∩ f) ⊥ b через точку A",
+        d: "Через A проводим горизонталь h (h'' ∥ x, h' ⊥ a') и фронталь f (f' ∥ x, f'' ⊥ a''). Так как a ∥ b, плоскость Σ перпендикулярна обеим прямым.",
+        c: "Проверка: значки 90° (h'⊥a' и f''⊥a''), волнистые дуги и подписи Σ'', Σ'."
+      },
+      {
+        t: "Плоскость β через b и линия l = β ∩ Σ",
+        d: "Заключаем прямую b во фронтально-проецирующую плоскость β (f0β ≡ b'' ≡ l''). Находим 1'' = b'' ∩ h'' → 1' на h' и 2'' = b'' ∩ f'' → 2' на f'. Соединяем 1'2' → l'.",
+        c: "Проверка: утолщенный штрих f0β, точки 1''/1' и 2''/2' с линиями связи, подпись l'."
+      },
+      {
+        t: "Вершина B = b ∩ Σ (сторона квадрата AB)",
+        d: "На П1 отмечаем B' = l' ∩ b', поднимаем по линии связи на b'' → B''. Отрезок AB — сторона квадрата (расстояние между a и b).",
+        c: "Проверка: B'' и B' на одной вертикали, проведены A''B'' и A'B'."
+      },
+      {
+        t: "Натуральная величина стороны |AB|",
+        d: "Берем разность высот Δz_AB (одинарная засечка) на П2 и откладываем ее в B' перпендикулярно A'B' → B0. Гипотенуза A'B0 равна |AB|.",
+        c: "Проверка: значок 90° при B', равные одинарные засечки на Δz_AB, подписи B0 и |AB|."
+      },
+      {
+        t: "ЛНВ прямой a и вершина D на прямой a",
+        d: "Высоту Δz_A3 от A'' до x (двойная засечка) откладываем в 3' перпендикулярно a' → 3₀. Проводим ЛНВ_a через A' и 3₀. Откладываем |A'D0| = |AB| → перпендикуляр на a' дает D', поднимаем на a'' → D''.",
+        c: "Проверка: значки 90° при 3' и D', тройные засечки на |AB| = |A'D0|, пара D''/D'."
+      },
+      {
+        t: "Вершина C и обводка квадрата ABCD",
+        d: "Проводим DC ∥ AB (или откладываем BC = AD на прямой b, отмечаем двойными засечками) → получаем C'' и C' на одной линии связи. Обводим ABCD толстой линией.",
+        c: "Проверка: все 4 вершины подписаны на П2 и П1, равные стороны AD = BC отмечены засечками."
+      }
+    ],
+    theory: `<h3>Условие задачи А</h3>
+      Пересечь параллельные прямые <b>a</b> и <b>b</b> двумя другими прямыми так, чтобы точки пересечения прямых стали вершинами квадрата <b>ABCD</b>. Решить без преобразования чертежа.
+      <ul><li><b>Метод:</b> перпендикулярная плоскость Σ(h ∩ f) + ЛНВ прямой.</li><li><b>Ближайший аналог:</b> Билет 10, Задача А.</li></ul>`
+  },
+  B: {
+    steps: [
+      {
+        t: "Исходные данные (Тор, ось i ⊥ П2)",
+        d: "Задан тор с осью i ⊥ П2 (на П1 — окружность главного меридиана с центром O2') и точка A'' на П2.",
+        c: "Проверка: ось x (П2/П1), i''≡O'' и i', центр O2', точка A''."
+      },
+      {
+        t: "Нахождение A' через параллель m и A0",
+        d: "На П2 проводим дугу параллели m'' радиуса O''A'' до оси x → A0''. Опускаем A0'' на окружность главного меридиана П1 → A0'. Проводим m' ∥ x и сносим A'' → A'.",
+        c: "Проверка: пары A''/A' и A0''/A0' на вертикальных линиях связи."
+      },
+      {
+        t: "Касательная t1 к параллели m (фронталь f)",
+        d: "На П2 через A'' проводим t1'' = f'' ⊥ O''A''. На П1 проекция t1' = f' совпадает с m' (параллельна оси x).",
+        c: "Проверка: значок 90° при A'', подписи t1''=f'' и m'=t1'=f'."
+      },
+      {
+        t: "Совмещенная касательная t0 и вершина S_t",
+        d: "На П1 в точке A0' проводим t0' = h' ⊥ O2'A0' до пересечения с осью i' → вершина конуса касательных S_t'. На П2 подписываем t0'' = n0'' = h'' и S_t'' ≡ O''.",
+        c: "Проверка: значок 90° при A0', ОБЕ проекции t0' и t0'', вершины S_t' и S_t''."
+      },
+      {
+        t: "Касательная t2 к меридиану через точку A",
+        d: "На П1 соединяем S_t' с A' → прямая t2' (проходит строго через A', не касается окружности!). На П2 соединяем S_t'' ≡ O'' с A'' → t2''.",
+        c: "Проверка: t2' и t2'' проходят через A' и A''."
+      },
+      {
+        t: "Касательная плоскость T(t1 ∩ t2)",
+        d: "Показываем касательную плоскость T волнистыми дугами T'' (на П2) и T' (на П1) между прямыми t1 и t2 с мягкой заливкой угла.",
+        c: "Проверка: волнистые дуги и подписи T'' и T' на обеих проекциях."
+      },
+      {
+        t: "Нормаль n к поверхности тора в точке A",
+        d: "На П1 проводим совмещенную нормаль n0' через O2' и A0' до оси i' → точка S_n'. Соединяем S_n' с A' → нормаль n'. На П2 n'' совпадает с лучом O''A'' (⊥ f'').",
+        c: "Проверка: подписаны n0', S_n', n'' (⊥ f'') и n'."
+      }
+    ],
+    theory: `<h3>Определения и алгоритм (Задача Б)</h3>
+      <ul>
+        <li><b>Касательная плоскость T</b> к поверхности в точке A — плоскость, образованная касательными к двум кривым (обычно параллели и меридиану), проходящим через A: <b>T(t1 ∩ t2)</b>.</li>
+        <li><b>Нормаль n</b> к поверхности в точке A — прямая, проходящая через A перпендикулярно касательной плоскости T (<b>n ⊥ T</b>).</li>
+        <li><b>Ближайший аналог:</b> Билет 16, Задача Б (или Билет 1Б).</li>
+      </ul>`
+  },
+  V: {
+    steps: [
+      {
+        t: "Исходные данные (Тор ∩ Конус вращения)",
+        d: "Заданы тор (ось i_т ⊥ П2) и горизонтальный конус вращения (ось i_к ∥ П2, П1) с общей фронтальной плоскостью симметрии. Вершина S'' лежит на очерке тора.",
+        c: "Проверка: ось x (П2/П1), оси симметрии обеих поверхностей, вершина S''/S'."
+      },
+      {
+        t: "Опорные точки A (высшая) и B (низшая)",
+        d: "Отмечаем A'' на пересечении верхней образующей конуса с внешним очерком тора и B'' на левом краю тора на оси x. Сносим их на ось симметрии П1 → A', B'.",
+        c: "Проверка: пары A''/A' и B''/B' на вертикальных линиях связи."
+      },
+      {
+        t: "Точка C — смена видимости на П1",
+        d: "Точка C'' лежит на горизонтальной оси конуса на П2 (где кривая уходит под конус). Сносим C'' на передний и задний очерки конуса на П1 → C1' и C2'.",
+        c: "Проверка: C'' на оси конуса, C1' и C2' на очерках конуса на П1."
+      },
+      {
+        t: "Точка 1 — эксцентрическая сфера O1''",
+        d: "Проводим луч f0α1 из O''. Из центра меридиана тора на этом луче восстанавливаем перпендикуляр (90°) до оси конуса → O1''. Проводим дугу сферы радиусом до очерка тора → находим вертикаль параллели конуса → 1'' → 1_1', 1_2'.",
+        c: "Проверка: след f0α1, значок 90°, центр O1'', точки 1'', 1_1', 1_2'."
+      },
+      {
+        t: "Точка 2 — эксцентрическая сфера O2''",
+        d: "Повторяем для луча f0α2: перпендикуляр (90°) до оси конуса → O2'' → дуга сферы → вертикаль конуса → 2'' → на П1 точки 2_1', 2_2'.",
+        c: "Проверка: след f0α2, значок 90°, центр O2'', точки 2'', 2_1', 2_2'."
+      },
+      {
+        t: "Обводка линии пересечения с видимостью",
+        d: "На П2 соединяем A''–C''–1''–2''–B'' сплошной толстой кривой. На П1 от A' до C1', C2' ведем сплошной линией (видима), от C1', C2' до B' — штриховой (под конусом).",
+        c: "Проверка: сплошная кривая на П2, четкий переход сплошной в штриховую в точках C1', C2' на П1."
+      }
+    ],
+    theory: `<h3>Область применения способа сфер с переменным центром (Задача В)</h3>
+      <ul>
+        <li><b>Когда применяется:</b> когда одна из поверхностей — тор (или циклическая поверхность с круговыми сечениями), а вторая — поверхность вращения (конус, цилиндр), и их оси лежат в общей плоскости симметрии (∥ П2), но не дают общую концентрическую сферу.</li>
+        <li><b>Принцип:</b> центры сфер O_k лежат на оси конуса (на пересечении с перпендикуляром к плоскости кругового меридиана тора).</li>
+        <li><b>Ближайший аналог:</b> Билет 1В / Билет 11В.</li>
+      </ul>`
+  }
+};
+
+let curTask = 'A';
+let curStep = 0;
+let showAllMode = false;
+
+function switchTask(t) {
+  curTask = t;
+  curStep = 0;
+  showAllMode = false;
+  document.querySelectorAll('.tab-btn').forEach((b, idx) => {
+    b.classList.toggle('active', ['A','B','V'][idx] === t);
+  });
+  ['A','B','V'].forEach(k => {
+    document.getElementById('svg-' + k).style.display = (k === t) ? 'block' : 'none';
+  });
+  document.getElementById('theory-box').innerHTML = DATA[t].theory;
+  render();
+}
+
+function render() {
+  const svg = document.getElementById('svg-' + curTask);
+  const groups = svg.querySelectorAll('g[data-step]');
+  const maxStep = DATA[curTask].steps.length - 1;
+
+  groups.forEach(g => {
+    const s = parseInt(g.getAttribute('data-step'), 10);
+    if (showAllMode) {
+      g.style.display = 'inline';
+      g.style.opacity = '1';
+    } else if (s < curStep) {
+      g.style.display = 'inline';
+      g.style.opacity = '0.55';
+    } else if (s === curStep) {
+      g.style.display = 'inline';
+      g.style.opacity = '1';
+    } else {
+      g.style.display = 'none';
+    }
+  });
+
+  const st = DATA[curTask].steps[curStep];
+  document.getElementById('step-counter').textContent = showAllMode
+    ? `Весь чертеж (${maxStep + 1} шагов)`
+    : `Шаг ${curStep} из ${maxStep}`;
+  document.getElementById('step-title').textContent = st.t;
+  document.getElementById('step-desc').textContent = st.d;
+  document.getElementById('step-check').textContent = st.c;
+
+  document.getElementById('btn-prev').disabled = (!showAllMode && curStep === 0);
+  document.getElementById('btn-next').disabled = (!showAllMode && curStep === maxStep);
+}
+
+function nextStep() {
+  showAllMode = false;
+  const maxStep = DATA[curTask].steps.length - 1;
+  if (curStep < maxStep) curStep++;
+  render();
+}
+
+function prevStep() {
+  showAllMode = false;
+  if (curStep > 0) curStep--;
+  render();
+}
+
+function showAll() {
+  showAllMode = !showAllMode;
+  render();
+}
+
+switchTask('A');
+</script>
+</body>
+</html>
